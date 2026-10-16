@@ -100,6 +100,21 @@ describe('EggsScreen', () => {
     expect(screen.getAllByText('Super bear adventure 21').length).toBeGreaterThan(0);
   });
 
+  it('opens a parrot egg and grants a parrot poster item into inventory slots', async () => {
+    const user = userEvent.setup();
+    resetAppStore({ player: { currencyCatCoins: 520 } });
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+
+    render(<EggsScreen />);
+
+    await user.click(screen.getByRole('button', { name: 'Открыть яйцо попугая' }));
+
+    expect(useAppStore.getState().player.currencyCatCoins).toBe(20);
+    expect(useAppStore.getState().inventory.posters.poster_meme_parrot_1).toBe(1);
+    expect(screen.getByRole('dialog', { name: 'Открытие яйца' })).toBeInTheDocument();
+    expect(screen.getAllByText('Мемный попугай 1').length).toBeGreaterThan(0);
+  });
+
   it('refunds coins and shows an error when the Super bear egg reward cannot fit in the inventory', async () => {
     const user = userEvent.setup();
     const fullSlots = [

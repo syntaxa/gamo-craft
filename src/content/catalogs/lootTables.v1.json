@@ -52,6 +52,24 @@
         { "itemId": "poster_meme_cat_32", "weight": 100, "duplicateCompensationCatCoins": 20 },
         { "itemId": "poster_meme_cat_33", "weight": 100, "duplicateCompensationCatCoins": 20 }
       ]
+    },
+    {
+      "id": "loot_parrot_posters",
+      "entries": [
+        { "itemId": "poster_meme_parrot_1", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_2", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_3", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_4", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_5", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_6", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_7", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_8", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_9", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_10", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_11", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_12", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_meme_parrot_13", "weight": 100, "duplicateCompensationCatCoins": 20 }
+      ]
     }
   ]
 }

@@ -41,6 +41,7 @@
 | IMPLEMENTED | `REQ-EGG-001`, `REQ-EGG-002`, `REQ-EGG-003`, `REQ-EGG-011` | `src/features/eggs/EggsScreen.tsx`, `src/features/eggs/EggOpenModal.tsx`, `src/features/eggs/reel.ts`, `src/content/catalogs/lootTables.v1.json`, `src/tests/unit/reel.test.ts`, `src/tests/component/eggs.test.tsx`, `src/tests/e2e/egg-flow.spec.ts`. |
 | IMPLEMENTED | `REQ-EGG-007`, `REQ-EGG-008` | `src/content/catalogs/eggs.v1.json`, `src/content/catalogs/items.posters.v1.json`, `src/content/catalogs/lootTables.v1.json`, `src/features/eggs/EggsScreen.tsx`, `src/tests/unit/catalogs.test.ts`, `src/tests/component/eggs.test.tsx`. |
 | IMPLEMENTED | `REQ-EGG-009` | `src/content/catalogs/eggs.v1.json`, `src/content/catalogs/lootTables.v1.json`, `src/features/eggs/EggsScreen.tsx`, `src/tests/component/eggs.test.tsx`. |
+| IMPLEMENTED | `REQ-EGG-012` | `src/content/catalogs/eggs.v1.json`, `src/content/catalogs/items.posters.v1.json`, `src/content/catalogs/lootTables.v1.json`, `src/features/eggs/EggsScreen.tsx`, `src/tests/unit/catalogs.test.ts`, `src/tests/component/eggs.test.tsx`. |
 | IMPLEMENTED | `REQ-EGG-010` | `src/app/store.ts:addPosterItem/addBlockRewardItem` (возвращают признак выдачи), `src/features/eggs/EggsScreen.tsx:openEgg` (рефанд + сообщение), `src/tests/component/eggs.test.tsx`, `src/tests/e2e/egg-flow.spec.ts`. |
 | IMPLEMENTED | `REQ-WORLD-001`, `REQ-WORLD-002` | `src/domains/world/service.ts:createInitialWorld`, `src/features/build/BuildScreen.tsx`, `src/tests/unit/world.test.ts`. |
 | IMPLEMENTED | `REQ-WORLD-003`, `REQ-WORLD-004` | `src/features/build/BuildScreen.tsx`: `collidesWithVoxel` и осевое скольжение при коллизии. |
@@ -128,8 +129,9 @@
 11. `REQ-EGG-007` A new expensive egg type `egg_meme` (`Котовое яйцо`) must be available for `200` cat coins.
 12. `REQ-EGG-008` `egg_meme` rewards must be poster items with meme cat images of category `cats` from a curated local asset set provided to the project; the game must not load external meme images at runtime.
 13. `REQ-EGG-009` A new expensive egg type `egg_sbear` (`Super bear`) must be available for `400` cat coins and reward poster items of category `sbearadventure`.
-14. `REQ-EGG-010` Если награда из яйца не помещается в инвентарь (нет свободных слотов или стек достиг лимита), котокоины должны возвращаться игроку и отображаться сообщение; награда не должна теряться молча.
-15. `REQ-EGG-011` Анимация открытия яйца имитирует спин рандомайзера: лента призов данного типа яйца прокручивается горизонтально через экран под неподвижным указателем в центре; призы расставлены в случайном порядке и могут повторяться (каждый приз пула присутствует минимум один раз); скорость прокрутки постепенно снижается и останавливается; приз, оказавшийся под указателем в момент остановки, считается выпавшим из яйца.
+14. `REQ-EGG-012` A new expensive egg type `egg_parrot` (`Яйцо попугая`) must be available for `500` cat coins and reward poster items of category `parrot` from a curated local asset set; the game must not load external meme images at runtime.
+15. `REQ-EGG-010` Если награда из яйца не помещается в инвентарь (нет свободных слотов или стек достиг лимита), котокоины должны возвращаться игроку и отображаться сообщение; награда не должна теряться молча.
+16. `REQ-EGG-011` Анимация открытия яйца имитирует спин рандомайзера: лента призов данного типа яйца прокручивается горизонтально через экран под неподвижным указателем в центре; призы расставлены в случайном порядке и могут повторяться (каждый приз пула присутствует минимум один раз); скорость прокрутки постепенно снижается и останавливается; приз, оказавшийся под указателем в момент остановки, считается выпавшим из яйца.
 
 ## 5. Мир, строительство и инвентарь
 1. `REQ-WORLD-001` Мир в MVP — воксельный.

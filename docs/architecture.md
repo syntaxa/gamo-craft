@@ -65,6 +65,7 @@
 - Выдача предметов, применимых в FPV-строительстве в MVP.
 - Новый тип дорогого яйца `egg_meme` (`Котовое яйцо`) за 200 котокоинов с poster-наградами категории `cats`.
 - Новый тип дорогого яйца `egg_sbear` (`Яйцо Super bear`) за 400 котокоинов с poster-наградами категории `sbearadventure`.
+- Новый тип дорогого яйца `egg_parrot` (`Яйцо попугая`) за 500 котокоинов с poster-наградами категории `parrot`.
 - Обработка дубликатов (конвертация в кото-монетки).
 
 6. **Build World Module**
@@ -170,7 +171,7 @@ interface ShopItem {
 ## 5.5. Яйца и лут
 ```ts
 interface EggType {
-  id: 'egg_common' | 'egg_rare' | 'egg_epic' | 'egg_meme' | 'egg_sbear';
+  id: 'egg_common' | 'egg_rare' | 'egg_epic' | 'egg_meme' | 'egg_sbear' | 'egg_parrot';
   priceCatCoins: number;
   lootTableId: string;
 }
@@ -285,6 +286,12 @@ interface WorldState {
 3. Плакат попадает в Minecraft-style inventory и поддерживает обычные операции со стаками.
 4. В Build-режиме плакат можно выбрать в hotbar и разместить на вертикальной поверхности с `2x2` wireframe preview.
 
+Для `Яйца попугая`:
+1. Игрок покупает `egg_parrot` за 500 котокоинов.
+2. Выпадает poster item с локальной картинкой категории `parrot` из curated-набора.
+3. Плакат попадает в Minecraft-style inventory и поддерживает обычные операции со стаками.
+4. В Build-режиме плакат можно выбрать в hotbar и разместить на вертикальной поверхности с `2x2` wireframe preview.
+
 ## 9. Адаптация под мышь и touch
 - Основа: Pointer Events вместо раздельной логики mouse/touch.
 - Взаимодействия:
@@ -370,6 +377,7 @@ interface WorldState {
 - E7. Гарантия, что все награды из яиц в MVP применимы в FPV-строительстве.
 - E8. `Котовое яйцо` (`egg_meme`) за `200` котокоинов с loot table poster-предметов категории `cats`.
 - E9. `Яйцо Super bear` (`egg_sbear`) за `400` котокоинов с loot table poster-предметов категории `sbearadventure`.
+- E10. `Яйцо попугая` (`egg_parrot`) за `500` котокоинов с loot table poster-предметов категории `parrot`.
 
 ### Epic F. Инвентарь и коллекция
 - F1. Хранение ресурсов, блоков, косметики.

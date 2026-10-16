@@ -7,7 +7,7 @@
 1. Проверить содержимое `public/assets/posters/toadd`.
 2. Подготовить runtime-изображения по действующему poster workflow проекта и сохранить их в `public/assets/posters/transparent`.
 3. Добавить новые poster items в `src/content/catalogs/items.posters.v1.json`.
-4. Добавить записи в таблицы `loot_meme_posters` (категория `cats`) или `loot_sbear_posters` (категория `sbearadventure`) файла `src/content/catalogs/lootTables.v1.json` в зависимости от категории новых poster items.
+4. Добавить записи в таблицы `loot_meme_posters` (категория `cats`), `loot_sbear_posters` (категория `sbearadventure`) или `loot_parrot_posters` (категория `parrot`) файла `src/content/catalogs/lootTables.v1.json` в зависимости от категории новых poster items.
 5. Удалить исходные изображения из `public/assets/posters/toadd` только после успешного добавления runtime-ассетов и обновления каталогов.
 6. Проверить, нужны ли сопутствующие изменения документации проекта; при необходимости внести их без changelog-блоков.
 
@@ -19,4 +19,5 @@
   - runtime-изображения хранятся локально;
   - poster items регистрируются в `src/content/catalogs/items.posters.v1.json`;
   - poster items категории `cats` дополнительно пополняют таблицу `loot_meme_posters` (награды `Котового яйца`);
-  - poster items категории `sbearadventure` дополнительно пополняют таблицу `loot_sbear_posters` (награды `Яйца Super bear`).
+  - poster items категории `sbearadventure` дополнительно пополняют таблицу `loot_sbear_posters` (награды `Яйца Super bear`);
+  - poster items категории `parrot` дополнительно пополняют таблицу `loot_parrot_posters` (награды `Яйца попугая`).

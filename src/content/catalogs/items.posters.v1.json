@@ -330,6 +330,136 @@
       "widthBlocks": 2,
       "heightBlocks": 2,
       "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_1",
+      "name": "Мемный попугай 1",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_1.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_2",
+      "name": "Мемный попугай 2",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_2.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_3",
+      "name": "Мемный попугай 3",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_3.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_4",
+      "name": "Мемный попугай 4",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_4.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_5",
+      "name": "Мемный попугай 5",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_5.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_6",
+      "name": "Мемный попугай 6",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_6.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_7",
+      "name": "Мемный попугай 7",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_7.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_8",
+      "name": "Мемный попугай 8",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_8.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_9",
+      "name": "Мемный попугай 9",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_9.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_10",
+      "name": "Мемный попугай 10",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_10.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_11",
+      "name": "Мемный попугай 11",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_11.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_12",
+      "name": "Мемный попугай 12",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_12.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_meme_parrot_13",
+      "name": "Мемный попугай 13",
+      "kind": "poster",
+      "category": "parrot",
+      "image": "./assets/posters/transparent/poster_meme_parrot_13.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
     }
   ]
 }
