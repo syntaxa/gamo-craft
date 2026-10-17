@@ -761,6 +761,40 @@ textarea {
   box-shadow: 0 8px 16px rgba(68, 44, 20, 0.14);
 }
 
+.eggs-grid {
+  margin-top: 12px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.egg-tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  justify-items: stretch;
+  align-content: start;
+}
+
+.egg-tile .btn {
+  width: 100%;
+  align-self: end;
+}
+
+@media (max-width: 1000px) {
+  .eggs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .eggs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .inventory-overlay {
   position: absolute;
   inset: 0;

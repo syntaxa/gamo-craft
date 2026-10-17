@@ -91,14 +91,24 @@ export function EggsScreen() {
   return (
     <Card>
       <h2>Яйца с призами</h2>
-      <p>Обычное яйцо: 20 котокоинов.</p>
-      <Button onClick={() => openEgg(20, commonEggRewards)}>Открыть обычное яйцо</Button>
-      <p>Котовое яйцо: 200 котокоинов.</p>
-      <Button onClick={() => openEgg(200, memeEggRewards)}>Открыть котовое яйцо</Button>
-      <p>Яйцо Super bear: 400 котокоинов.</p>
-      <Button onClick={() => openEgg(400, sbearEggRewards)}>Открыть яйцо Super bear</Button>
-      <p>Яйцо попугая: 500 котокоинов.</p>
-      <Button onClick={() => openEgg(500, parrotEggRewards)}>Открыть яйцо попугая</Button>
+      <div className="eggs-grid">
+        <div className="egg-tile">
+          <p>Обычное яйцо: 20 котокоинов.</p>
+          <Button onClick={() => openEgg(20, commonEggRewards)}>Открыть обычное яйцо</Button>
+        </div>
+        <div className="egg-tile">
+          <p>Котовое яйцо: 200 котокоинов.</p>
+          <Button onClick={() => openEgg(200, memeEggRewards)}>Открыть котовое яйцо</Button>
+        </div>
+        <div className="egg-tile">
+          <p>Яйцо Super bear: 400 котокоинов.</p>
+          <Button onClick={() => openEgg(400, sbearEggRewards)}>Открыть яйцо Super bear</Button>
+        </div>
+        <div className="egg-tile">
+          <p>Яйцо попугая: 500 котокоинов.</p>
+          <Button onClick={() => openEgg(500, parrotEggRewards)}>Открыть яйцо попугая</Button>
+        </div>
+      </div>
 
       {errorMessage ? <p style={{ marginTop: 12 }}>{errorMessage}</p> : null}
 
