@@ -66,6 +66,7 @@
 | IMPLEMENTED | `REQ-LEARN-014`, `REQ-LEARN-015`, `REQ-LEARN-016`, `REQ-ECO-007` | `src/features/lesson/LessonScreen.tsx`, `src/domains/learning/service.ts`, `src/domains/learning/generators/mathAdd.ts`, `src/content/learning/math-1.v1.json`, `src/tests/unit/learning.test.ts`, `src/tests/component/lesson.test.tsx`. |
 | IMPLEMENTED | `REQ-LEARN-017`, `REQ-LEARN-018`, `REQ-ECO-008` | `src/features/lesson/LessonScreen.tsx`, `src/domains/learning/service.ts`, `src/domains/learning/generators/mathSilver.ts`, `src/content/learning/math-1.v1.json`, `src/tests/unit/learning.test.ts`, `src/tests/component/lesson.test.tsx`. |
 | IMPLEMENTED | `REQ-LEARN-019`, `REQ-LEARN-020`, `REQ-ECO-009` | `src/features/lesson/LessonScreen.tsx`, `src/domains/learning/service.ts`, `src/domains/learning/generators/orthography.ts`, `src/tests/unit/learning.test.ts`, `src/tests/component/lesson.test.tsx`. |
+| IMPLEMENTED | `REQ-LEARN-021` | Математические примеры выбираются без возврата в `src/domains/learning/generators/mathPool.ts`, а использованные слова исключаются в `src/domains/learning/generators/orthography.ts`. Проверки для всех учебных карточек находятся в `src/tests/unit/learning.test.ts`. |
 | IMPLEMENTED | `REQ-SAVE-001`, `REQ-SAVE-002`, `REQ-SAVE-003`, `REQ-SAVE-004` | `src/persistence/saveFile.ts` (serialize/parse/download/read), `src/app/store.ts:restoreSave`, `src/features/profile/ProfileScreen.tsx`, `src/tests/unit/saveFile.test.ts`, `src/tests/component/profile.test.tsx`. |
 | UNKNOWN | `REQ-PROD-001`, `REQ-PROD-003` | Возраст аудитории и тон UX являются продуктовыми критериями; текущий код и тесты не дают надежной автоматической проверки. |
 
@@ -112,6 +113,7 @@
 18. `REQ-LEARN-018` `Математика - серебряный` contains only multiplication (`mul`) and division (`div`) tasks with numbers in the range up to `20`: operands `2..9`, product/dividend `<= 20`, division is always exact.
 19. `REQ-LEARN-019` Learning screen must include an orthography card `Учим слова - Легендарно`, available immediately without unlock prerequisites.
 20. `REQ-LEARN-020` `Учим слова - Легендарно` uses task format `letter_gap`: a word with exactly one hidden letter shown as a `stem` with `_` gap, exactly `6` letter options per task (`1` correct + `5` distractors), and a mini-lesson of exactly `5` tasks.
+21. `REQ-LEARN-021` В каждом запуске любого мини-урока все задачи должны быть уникальны по содержанию. Один и тот же математический пример или одно и то же проверяемое слово может встретиться в наборе только один раз. В другом запуске примеры и слова могут встретиться снова.
 
 ## 4. Экономика и яйца
 1. `REQ-ECO-001` Игровая валюта называется «Попукойны». Её символ — золотая монета с синим попугаем.

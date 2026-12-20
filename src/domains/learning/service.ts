@@ -1,6 +1,6 @@
-import { generateAddTask } from './generators/mathAdd';
-import { generateSubTask } from './generators/mathSub';
-import { generateDivTask, generateMulTask } from './generators/mathSilver';
+import { generateAddTasks } from './generators/mathAdd';
+import { generateSubTasks } from './generators/mathSub';
+import { generateSilverTasks } from './generators/mathSilver';
 import {
   evaluateLetterGapLesson,
   evaluateOrthographyLesson,
@@ -9,18 +9,29 @@ import {
 } from './generators/orthography';
 import type { LessonLevel, LetterGapTask, MathTask, OrthographyTask } from './model';
 
+function alternateMathTasks(first: MathTask[], second: MathTask[]): MathTask[] {
+  return first.flatMap((task, index) => {
+    const next = second[index];
+    return next ? [task, next] : [task];
+  });
+}
+
 export function generateMathLesson(level: LessonLevel, count = 5): MathTask[] {
-  return Array.from({ length: count }, (_, i) =>
-    i % 2 === 0 ? generateAddTask(level) : generateSubTask(level),
-  );
+  const size = Math.floor(count);
+  const additions = generateAddTasks(level, Math.ceil(size / 2));
+  const subtractions = generateSubTasks(level, Math.min(Math.floor(size / 2), additions.length));
+  return alternateMathTasks(additions, subtractions);
 }
 
 export function generateBronzeMathLesson(count = 5): MathTask[] {
-  return Array.from({ length: count }, () => generateAddTask('bronze'));
+  return generateAddTasks('bronze', count);
 }
 
 export function generateSilverMathLesson(count = 5): MathTask[] {
-  return Array.from({ length: count }, (_, i) => (i % 2 === 0 ? generateMulTask() : generateDivTask()));
+  const size = Math.floor(count);
+  const multiplications = generateSilverTasks('mul', Math.ceil(size / 2));
+  const divisions = generateSilverTasks('div', Math.floor(size / 2));
+  return alternateMathTasks(multiplications, divisions);
 }
 
 export function evaluateLesson(

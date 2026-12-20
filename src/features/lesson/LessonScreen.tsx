@@ -81,24 +81,6 @@ const OP_SYMBOL: Record<MathOperation, string> = {
   div: ':',
 };
 
-function buildOrthographyLesson(level: LessonLevel): ReturnType<typeof generateOrthographyLesson> {
-  const merged: ReturnType<typeof generateOrthographyLesson> = [];
-  const seen = new Set<string>();
-
-  for (let attempt = 0; attempt < 8 && merged.length < 3; attempt += 1) {
-    const chunk = generateOrthographyLesson(level, 3);
-    for (const task of chunk) {
-      const signature = `${task.ruleId}|${task.options.join('|')}`;
-      if (seen.has(signature)) continue;
-      seen.add(signature);
-      merged.push(task);
-      if (merged.length === 3) break;
-    }
-  }
-
-  return merged.slice(0, 3);
-}
-
 export function LessonScreen() {
   const [running, setRunning] = useState<RunState>(null);
   const [tasks, setTasks] = useState(() => [] as ReturnType<typeof generateMathLesson>);
@@ -206,7 +188,7 @@ function startBronzeMathLesson() {
 
   function startOrthographyLesson(card: { title: string; level: LessonLevel; baseReward: number }) {
     rewardClaimedRef.current = false;
-    setOrthTasks(buildOrthographyLesson(card.level));
+    setOrthTasks(generateOrthographyLesson(card.level, 3));
     setRunning({
       type: 'orthography',
       title: card.title,

@@ -1,39 +1,19 @@
-import { makeId } from '../../../shared/lib/id';
-import { randomInt } from '../../../shared/lib/rng';
 import type { MathTask } from '../model';
+import { drawMathTasks } from './mathPool';
 
 const LOWER = 2;
 const UPPER = 9;
 const MAX_PRODUCT = 20;
 
-function maxB(a: number): number {
-  return Math.min(UPPER, Math.floor(MAX_PRODUCT / a));
-}
-
-export function generateMulTask(): MathTask {
-  const a = randomInt(LOWER, UPPER);
-  const b = randomInt(LOWER, maxB(a));
-  return {
-    id: makeId('task'),
-    operation: 'mul',
-    a,
-    b,
-    answer: a * b,
-    maxValue: MAX_PRODUCT,
-    level: 'silver',
-  };
-}
-
-export function generateDivTask(): MathTask {
-  const quotient = randomInt(LOWER, UPPER);
-  const divisor = randomInt(LOWER, maxB(quotient));
-  return {
-    id: makeId('task'),
-    operation: 'div',
-    a: quotient * divisor,
-    b: divisor,
-    answer: quotient,
-    maxValue: MAX_PRODUCT,
-    level: 'silver',
-  };
+export function generateSilverTasks(operation: 'mul' | 'div', count: number): MathTask[] {
+  const pool: Omit<MathTask, 'id'>[] = [];
+  for (let left = LOWER; left <= UPPER; left += 1) {
+    for (let right = LOWER; right <= UPPER && left * right <= MAX_PRODUCT; right += 1) {
+      const product = left * right;
+      const a = operation === 'mul' ? left : product;
+      const answer = operation === 'mul' ? product : left;
+      pool.push({ operation, a, b: right, answer, maxValue: MAX_PRODUCT, level: 'silver' });
+    }
+  }
+  return drawMathTasks(pool, count);
 }

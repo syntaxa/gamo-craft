@@ -17,7 +17,6 @@ type ProgramShape = {
   lesson: {
     minTasks: number;
     maxTasks: number;
-    antiRepeatWindow: number;
     levelRuleWeights: Record<LessonLevel, Partial<Record<OrthographyRuleId, number>>>;
   };
   lexicon: LexiconEntry[];
@@ -294,26 +293,29 @@ function isRulePlausible(ruleId: OrthographyRuleId, correct: string, candidate: 
   return false;
 }
 
-function weightedRule(level: LessonLevel, rng: () => number): OrthographyRuleId {
+function weightedRule(
+  level: LessonLevel,
+  exhaustedRules: Set<OrthographyRuleId>,
+  rng: () => number,
+): OrthographyRuleId | undefined {
   const weights = program.lesson.levelRuleWeights[level] ?? {};
   const entries = Object.entries(weights) as Array<[OrthographyRuleId, number]>;
   const positive = entries.filter(([, value]) => value > 0);
+  const available = (positive.length > 0 ? positive : [['zhi_shi', 1] as const]).filter(
+    ([ruleId]) => !exhaustedRules.has(ruleId),
+  );
 
-  if (positive.length === 0) {
-    return 'zhi_shi';
-  }
-
-  const total = positive.reduce((acc, [, value]) => acc + value, 0);
+  const total = available.reduce((acc, [, value]) => acc + value, 0);
   let cursor = rng() * total;
 
-  for (const [ruleId, value] of positive) {
+  for (const [ruleId, value] of available) {
     cursor -= value;
     if (cursor <= 0) {
       return ruleId;
     }
   }
 
-  return positive[positive.length - 1]![0];
+  return available.at(-1)?.[0];
 }
 
 function shuffle3(items: [string, string, string], rng: () => number): [string, string, string] {
@@ -368,22 +370,17 @@ export function generateOrthographyLesson(level: LessonLevel, count = 5, seed?: 
   const targetCount = resolveCount(count);
   const lexicon = resolveLexicon(level);
   const dictionaryWords = new Set(lexicon.map((entry) => normalize(entry.correct)));
-  const recentWordIds: string[] = [];
+  const usedWords = new Set<string>();
+  const exhaustedRules = new Set<OrthographyRuleId>();
   const tasks: OrthographyTask[] = [];
-  const antiRepeatWindow = Math.max(1, program.lesson.antiRepeatWindow);
-  const maxAttempts = Math.max(12, targetCount * 12);
-  let attempts = 0;
 
-  while (tasks.length < targetCount && attempts < maxAttempts) {
-    attempts += 1;
-    const ruleId = weightedRule(level, rng);
-    let pool = lexicon.filter((entry) => entry.ruleTags.includes(ruleId) && !recentWordIds.includes(entry.id));
+  while (tasks.length < targetCount) {
+    const ruleId = weightedRule(level, exhaustedRules, rng);
+    if (!ruleId) break;
+    const pool = lexicon.filter((entry) => entry.ruleTags.includes(ruleId) && !usedWords.has(normalize(entry.correct)));
 
     if (pool.length === 0) {
-      pool = lexicon.filter((entry) => entry.ruleTags.includes(ruleId));
-    }
-
-    if (pool.length === 0) {
+      exhaustedRules.add(ruleId);
       continue;
     }
 
@@ -403,6 +400,7 @@ export function generateOrthographyLesson(level: LessonLevel, count = 5, seed?: 
     }
 
     if (distractors.length < 2) {
+      exhaustedRules.add(ruleId);
       continue;
     }
 
@@ -420,10 +418,7 @@ export function generateOrthographyLesson(level: LessonLevel, count = 5, seed?: 
       level,
     });
 
-    recentWordIds.push(entry.id);
-    if (recentWordIds.length > antiRepeatWindow) {
-      recentWordIds.shift();
-    }
+    usedWords.add(normalize(entry.correct));
   }
 
   return tasks;
@@ -563,20 +558,16 @@ export function generateLetterGapLesson(count = 5, seed?: number): LetterGapTask
   const rng = createSeededRng(seed);
   const targetCount = Math.max(1, Math.floor(count));
   const lexicon = resolveLexicon('C');
-  const recentWordIds: string[] = [];
+  const usedWords = new Set<string>();
+  const exhaustedRules = new Set<OrthographyRuleId>();
   const tasks: LetterGapTask[] = [];
-  const antiRepeatWindow = Math.max(1, program.lesson.antiRepeatWindow);
-  const maxAttempts = Math.max(12, targetCount * 12);
-  let attempts = 0;
 
-  while (tasks.length < targetCount && attempts < maxAttempts) {
-    attempts += 1;
-    const ruleId = weightedRule('C', rng);
-    let pool = lexicon.filter((entry) => entry.ruleTags.includes(ruleId) && !recentWordIds.includes(entry.id));
+  while (tasks.length < targetCount) {
+    const ruleId = weightedRule('C', exhaustedRules, rng);
+    if (!ruleId) break;
+    const pool = lexicon.filter((entry) => entry.ruleTags.includes(ruleId) && !usedWords.has(normalize(entry.correct)));
     if (pool.length === 0) {
-      pool = lexicon.filter((entry) => entry.ruleTags.includes(ruleId));
-    }
-    if (pool.length === 0) {
+      exhaustedRules.add(ruleId);
       continue;
     }
 
@@ -593,6 +584,7 @@ export function generateLetterGapLesson(count = 5, seed?: number): LetterGapTask
       }
     }
     if (placements.length === 0) {
+      exhaustedRules.add(ruleId);
       continue;
     }
 
@@ -612,10 +604,7 @@ export function generateLetterGapLesson(count = 5, seed?: number): LetterGapTask
       level: 'legendary',
     });
 
-    recentWordIds.push(entry.id);
-    if (recentWordIds.length > antiRepeatWindow) {
-      recentWordIds.shift();
-    }
+    usedWords.add(normalize(entry.correct));
   }
 
   return tasks;
