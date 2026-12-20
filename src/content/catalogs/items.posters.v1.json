@@ -460,6 +460,96 @@
       "widthBlocks": 2,
       "heightBlocks": 2,
       "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_1",
+      "name": "Тёплый океан",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_1.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_2",
+      "name": "Багровый лес",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_2.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_3",
+      "name": "Пышные пещеры",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_3.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_4",
+      "name": "Осенний лес",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_4.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_5",
+      "name": "Ледяные пики",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_5.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_6",
+      "name": "Бамбуковые джунгли",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_6.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_7",
+      "name": "Озеро в каньоне",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_7.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_8",
+      "name": "Каменная арка",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_8.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
+    },
+    {
+      "id": "poster_biome_9",
+      "name": "Терракотовый каньон",
+      "kind": "poster",
+      "category": "biome",
+      "image": "./assets/posters/transparent/poster_biome_9.png",
+      "widthBlocks": 2,
+      "heightBlocks": 2,
+      "stackLimit": 16
     }
   ]
 }

@@ -70,6 +70,20 @@
         { "itemId": "poster_meme_parrot_12", "weight": 100, "duplicateCompensationCatCoins": 20 },
         { "itemId": "poster_meme_parrot_13", "weight": 100, "duplicateCompensationCatCoins": 20 }
       ]
+    },
+    {
+      "id": "loot_biome_posters",
+      "entries": [
+        { "itemId": "poster_biome_1", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_2", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_3", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_4", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_5", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_6", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_7", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_8", "weight": 100, "duplicateCompensationCatCoins": 20 },
+        { "itemId": "poster_biome_9", "weight": 100, "duplicateCompensationCatCoins": 20 }
+      ]
     }
   ]
 }

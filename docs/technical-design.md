@@ -122,7 +122,7 @@
 ```ts
 export type PlayerId = string;
 export type ItemId = string;
-export type EggTypeId = 'egg_common' | 'egg_rare' | 'egg_epic' | 'egg_meme' | 'egg_sbear' | 'egg_parrot';
+export type EggTypeId = 'egg_common' | 'egg_rare' | 'egg_epic' | 'egg_meme' | 'egg_sbear' | 'egg_parrot' | 'egg_biome';
 export type LessonProgramId = 'math-1' | 'math-bronze' | 'math-silver' | 'orthography-1' | 'orthography-legendary';
 export type TxnId = string;
 export type SessionId = string;
@@ -351,7 +351,7 @@ export interface CurrencyTxn {
 }
 ```
 
-Картинки meme cats для poster items хранятся локально в `public/assets/posters/transparent` и подключаются через `items.posters.v1.json`. Каждый poster item имеет `category`, определяющую тематический набор постеров (`cats`, `sbearadventure`, `parrot`). Новые исходники для импорта помещаются в staging-папку `public/assets/posters/toadd`; после успешного переноса в runtime-набор исходные файлы удаляются из `toadd`. Runtime-каталог должен ссылаться на локальные PNG без обязательных требований к прозрачности. Пополнение набора выполняется добавлением файла, записи poster item в каталог и записи в `loot_meme_posters`/`loot_sbear_posters`/`loot_parrot_posters` в зависимости от категории. Runtime-загрузка внешних изображений не входит в контракт.
+Картинки meme cats для poster items хранятся локально в `public/assets/posters/transparent` и подключаются через `items.posters.v1.json`. Каждый poster item имеет `category`, определяющую тематический набор постеров (`cats`, `sbearadventure`, `parrot`, `biome`). Новые исходники для импорта помещаются в staging-папку `public/assets/posters/toadd`; после успешного переноса в runtime-набор исходные файлы удаляются из `toadd`. Runtime-каталог должен ссылаться на локальные PNG без обязательных требований к прозрачности. Пополнение набора выполняется добавлением файла, записи poster item в каталог и записи в `loot_meme_posters`/`loot_sbear_posters`/`loot_parrot_posters`/`loot_biome_posters` в зависимости от категории. Runtime-загрузка внешних изображений не входит в контракт.
 
 `items.cosmetics.v1.json`
 ```json
@@ -375,7 +375,8 @@ export interface CurrencyTxn {
     { "id": "egg_epic", "priceCatCoins": 100, "lootTableId": "loot_epic" },
     { "id": "egg_meme", "priceCatCoins": 200, "lootTableId": "loot_meme_posters" },
     { "id": "egg_sbear", "priceCatCoins": 400, "lootTableId": "loot_sbear_posters" },
-    { "id": "egg_parrot", "priceCatCoins": 500, "lootTableId": "loot_parrot_posters" }
+    { "id": "egg_parrot", "priceCatCoins": 500, "lootTableId": "loot_parrot_posters" },
+    { "id": "egg_biome", "priceCatCoins": 700, "lootTableId": "loot_biome_posters" }
   ]
 }
 ```
@@ -410,6 +411,12 @@ export interface CurrencyTxn {
       "id": "loot_parrot_posters",
       "entries": [
         { "itemId": "poster_meme_parrot_1", "weight": 100, "duplicateCompensationCatCoins": 20 }
+      ]
+    },
+    {
+      "id": "loot_biome_posters",
+      "entries": [
+        { "itemId": "poster_biome_1", "weight": 100, "duplicateCompensationCatCoins": 20 }
       ]
     }
   ]
@@ -836,7 +843,7 @@ interface AnalyticsEvent {
 - Экран урока: карточка `Математика - бронзовый` доступна сразу и запускает сложение до `40`.
 - Экран магазина: покупка при достаточном/недостаточном балансе.
 - Экран яиц: корректное отображение результата открытия.
-- Экран яиц: `egg_meme` стоит `200` попукойнов и выдает poster item категории `cats`; `egg_sbear` стоит `400` попукойнов и выдает poster item категории `sbearadventure`; `egg_parrot` стоит `500` попукойнов и выдает poster item категории `parrot`. Если награда не помещается в инвентарь, попукойны возвращаются и показывается сообщение об ошибке (награда не теряется молча).
+- Экран яиц: `egg_meme` стоит `200` попукойнов и выдает poster item категории `cats`; `egg_sbear` стоит `400` попукойнов и выдает poster item категории `sbearadventure`; `egg_parrot` стоит `500` попукойнов и выдает poster item категории `parrot`. Биомное яйцо (`egg_biome`) стоит `700` попукойнов и выдаёт один из девяти плакатов категории `biome` с равной вероятностью. Если награда не помещается в инвентарь, попукойны возвращаются и показывается сообщение об ошибке (награда не теряется молча).
 - Экран инвентаря: базовые операции со стаками работают для блоков, ресурсов и poster items.
 
 ## 12.3. E2E

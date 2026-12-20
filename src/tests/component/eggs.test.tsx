@@ -115,6 +115,22 @@ describe('EggsScreen', () => {
     expect(screen.getAllByText('Мемный попугай 1').length).toBeGreaterThan(0);
   });
 
+  it('spends 700 popucoins and puts a biome poster in an inventory slot', () => {
+    resetAppStore({ player: { currencyCatCoins: 700 } });
+    vi.spyOn(Math, 'random').mockReturnValue(0.99);
+    render(<EggsScreen />);
+
+    expect(screen.getByText('Биомное яйцо: 700 попукойнов.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Открыть биомное яйцо' }));
+
+    expect(useAppStore.getState().player.currencyCatCoins).toBe(0);
+    expect(useAppStore.getState().inventory.posters.poster_biome_9).toBe(1);
+    expect(useAppStore.getState().inventory.slots).toContainEqual(
+      expect.objectContaining({ itemKind: 'poster', itemId: 'poster_biome_9', count: 1 }),
+    );
+    expect(screen.getByRole('dialog', { name: 'Открытие яйца' })).toBeInTheDocument();
+  });
+
   it('refunds coins and shows an error when the Super bear egg reward cannot fit in the inventory', async () => {
     const user = userEvent.setup();
     const fullSlots = [

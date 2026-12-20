@@ -19,6 +19,7 @@ const commonEggRewards: EggReward[] = [
 const memeEggRewards: EggReward[] = posterRewardsFromLootTable('loot_meme_posters');
 const sbearEggRewards: EggReward[] = posterRewardsFromLootTable('loot_sbear_posters');
 const parrotEggRewards: EggReward[] = posterRewardsFromLootTable('loot_parrot_posters');
+const biomeEggRewards: EggReward[] = posterRewardsFromLootTable('loot_biome_posters');
 
 function posterRewardsFromLootTable(tableId: string): EggReward[] {
   return (
@@ -107,6 +108,10 @@ export function EggsScreen() {
         <div className="egg-tile">
           <p>Яйцо попугая: 500 попукойнов.</p>
           <Button onClick={() => openEgg(500, parrotEggRewards)}>Открыть яйцо попугая</Button>
+        </div>
+        <div className="egg-tile">
+          <p>Биомное яйцо: 700 попукойнов.</p>
+          <Button onClick={() => openEgg(700, biomeEggRewards)}>Открыть биомное яйцо</Button>
         </div>
       </div>
 

@@ -66,6 +66,7 @@
 - Новый тип дорогого яйца `egg_meme` (`Котовое яйцо`) за 200 попукойнов с poster-наградами категории `cats`.
 - Новый тип дорогого яйца `egg_sbear` (`Яйцо Super bear`) за 400 попукойнов с poster-наградами категории `sbearadventure`.
 - Новый тип дорогого яйца `egg_parrot` (`Яйцо попугая`) за 500 попукойнов с poster-наградами категории `parrot`.
+- Биомное яйцо `egg_biome` за 700 попукойнов даёт плакат категории `biome`.
 - Обработка дубликатов (конвертация в попукойны).
 
 6. **Build World Module**
@@ -171,7 +172,7 @@ interface ShopItem {
 ## 5.5. Яйца и лут
 ```ts
 interface EggType {
-  id: 'egg_common' | 'egg_rare' | 'egg_epic' | 'egg_meme' | 'egg_sbear' | 'egg_parrot';
+  id: 'egg_common' | 'egg_rare' | 'egg_epic' | 'egg_meme' | 'egg_sbear' | 'egg_parrot' | 'egg_biome';
   priceCatCoins: number;
   lootTableId: string;
 }
@@ -292,6 +293,8 @@ interface WorldState {
 3. Плакат попадает в Minecraft-style inventory и поддерживает обычные операции со стаками.
 4. В Build-режиме плакат можно выбрать в hotbar и разместить на вертикальной поверхности с `2x2` wireframe preview.
 
+Для «Биомного яйца» действуют те же правила выдачи, хранения и размещения плакатов. За 700 попукойнов игрок получает один из девяти локальных плакатов категории `biome` с равной вероятностью.
+
 ## 9. Адаптация под мышь и touch
 - Основа: Pointer Events вместо раздельной логики mouse/touch.
 - Взаимодействия:
@@ -378,6 +381,7 @@ interface WorldState {
 - E8. `Котовое яйцо` (`egg_meme`) за `200` попукойнов с loot table poster-предметов категории `cats`.
 - E9. `Яйцо Super bear` (`egg_sbear`) за `400` попукойнов с loot table poster-предметов категории `sbearadventure`.
 - E10. `Яйцо попугая` (`egg_parrot`) за `500` попукойнов с loot table poster-предметов категории `parrot`.
+- E11. «Биомное яйцо» (`egg_biome`) за 700 попукойнов с пулом плакатов категории `biome`.
 
 ### Epic F. Инвентарь и коллекция
 - F1. Хранение ресурсов, блоков, косметики.

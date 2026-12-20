@@ -63,6 +63,7 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 - `egg_meme` costs `200` попукойнов and grants local poster items of category `cats` that can be stored in inventory.
 - `egg_sbear` costs `400` попукойнов and grants local poster items of category `sbearadventure` that can be stored in inventory.
 - `egg_parrot` costs `500` попукойнов and grants local poster items of category `parrot` that can be stored in inventory.
+- Opening `egg_biome` spends 700 popucoins and puts one of the nine local `biome` posters into an inventory slot.
 - лента открытия яйца (`src/features/eggs/reel.ts`): `easeOutQuart` монотонно убывает от `1` до `0`; `buildReelSequence` содержит каждый приз пула минимум один раз и ставит выигрыш строго на `stopIndex`; `reelOffset` центрирует выигрыш под указателем в финальном смещении; `resolveReelTransforms` выдает корректный набор смещений для всех переходов ленты.
 - Poster placement accepts only vertical faces, previews a `2x2` wireframe, requires one supporting block face, rejects overlap with existing posters, decor, or solid blocks, and does not consume inventory on invalid placement.
 - `Математика - бронзовый` is available immediately, generates addition tasks up to `40`, and can award up to `50` попукойнов in the current 5-task lesson flow.
