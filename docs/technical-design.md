@@ -798,6 +798,7 @@ interface PointerState {
 - Full inventory закрывается клавишей `E`/`Esc`, повторной touch-кнопкой и тапом/кликом по фону за пределами модального окна (`inventory-overlay` onPointerDown с проверкой `target === currentTarget`).
 - UI результата урока показывает earned currency в формате `value + coin icon`.
 - Попукойны используют общий ресурс `coin_icon_popucoin.png` через CSS-переменную `--tex-coin`. Баланс в сохранениях хранится в поле `currencyCatCoins` для совместимости с существующими профилями.
+- В карточках яиц после числа показывается значок попукойна высотой `1em`. Цена и значок переносятся вместе.
 - `EggOpenModal` рендерит ленту призов и итоговый reward через классы витрины магазина: `shop-lot`, `shop-lot-iso`, `shop-cube-*`, `shop-lot-count`. `EggsScreen` открывает модалку после roll и выдачи награды.
 - `ShopScreen` рендерит боковые грани preview через `side`-текстуру и применяет `faceTextureRotationDeg.side` из resource-pack.
 

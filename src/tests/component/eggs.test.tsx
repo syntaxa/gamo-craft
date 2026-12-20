@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { EggsScreen } from '../../features/eggs/EggsScreen';
 import {
@@ -120,7 +120,9 @@ describe('EggsScreen', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.99);
     render(<EggsScreen />);
 
-    expect(screen.getByText('Биомное яйцо: 700 попукойнов.')).toBeInTheDocument();
+    const price = screen.getByText('Биомное яйцо:');
+    expect(price).toHaveTextContent('Биомное яйцо: 700');
+    expect(within(price).getByRole('img', { name: 'попукойнов' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Открыть биомное яйцо' }));
 
     expect(useAppStore.getState().player.currencyCatCoins).toBe(0);

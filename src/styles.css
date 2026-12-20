@@ -407,6 +407,10 @@ body {
 .shop-price-coin {
   width: 22px;
   height: 22px;
+}
+
+.shop-price-coin,
+.egg-price-coin {
   display: inline-block;
   background-image: var(--tex-coin);
   background-size: contain;
@@ -780,6 +784,16 @@ textarea {
 .egg-tile .btn {
   width: 100%;
   align-self: end;
+}
+
+.egg-price {
+  white-space: nowrap;
+}
+
+.egg-price-coin {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
 }
 
 @media (max-width: 1000px) {

@@ -55,6 +55,15 @@ interface ActiveEgg {
   reward: EggReward;
 }
 
+function EggPrice({ value }: { value: number }) {
+  return (
+    <span className="egg-price">
+      {value}{' '}
+      <span className="egg-price-coin" role="img" aria-label="попукойнов" />
+    </span>
+  );
+}
+
 export function EggsScreen() {
   const spend = useAppStore((s) => s.spendCatCoins);
   const addCatCoins = useAppStore((s) => s.addCatCoins);
@@ -94,23 +103,23 @@ export function EggsScreen() {
       <h2>Яйца с призами</h2>
       <div className="eggs-grid">
         <div className="egg-tile">
-          <p>Обычное яйцо: 20 попукойнов.</p>
+          <p>Обычное яйцо: <EggPrice value={20} /></p>
           <Button onClick={() => openEgg(20, commonEggRewards)}>Открыть обычное яйцо</Button>
         </div>
         <div className="egg-tile">
-          <p>Котовое яйцо: 200 попукойнов.</p>
+          <p>Котовое яйцо: <EggPrice value={200} /></p>
           <Button onClick={() => openEgg(200, memeEggRewards)}>Открыть котовое яйцо</Button>
         </div>
         <div className="egg-tile">
-          <p>Яйцо Super bear: 400 попукойнов.</p>
+          <p>Яйцо Super bear: <EggPrice value={400} /></p>
           <Button onClick={() => openEgg(400, sbearEggRewards)}>Открыть яйцо Super bear</Button>
         </div>
         <div className="egg-tile">
-          <p>Яйцо попугая: 500 попукойнов.</p>
+          <p>Яйцо попугая: <EggPrice value={500} /></p>
           <Button onClick={() => openEgg(500, parrotEggRewards)}>Открыть яйцо попугая</Button>
         </div>
         <div className="egg-tile">
-          <p>Биомное яйцо: 700 попукойнов.</p>
+          <p>Биомное яйцо: <EggPrice value={700} /></p>
           <Button onClick={() => openEgg(700, biomeEggRewards)}>Открыть биомное яйцо</Button>
         </div>
       </div>
