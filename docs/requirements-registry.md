@@ -44,7 +44,7 @@
 | IMPLEMENTED | `REQ-EGG-012` | `src/content/catalogs/eggs.v1.json`, `src/content/catalogs/items.posters.v1.json`, `src/content/catalogs/lootTables.v1.json`, `src/features/eggs/EggsScreen.tsx`, `src/tests/unit/catalogs.test.ts`, `src/tests/component/eggs.test.tsx`. |
 | IMPLEMENTED | `REQ-EGG-010` | `src/app/store.ts:addPosterItem/addBlockRewardItem` (возвращают признак выдачи), `src/features/eggs/EggsScreen.tsx:openEgg` (рефанд + сообщение), `src/tests/component/eggs.test.tsx`, `src/tests/e2e/egg-flow.spec.ts`. |
 | IMPLEMENTED | `REQ-WORLD-001`, `REQ-WORLD-002` | `src/domains/world/service.ts:createInitialWorld`, `src/features/build/BuildScreen.tsx`, `src/tests/unit/world.test.ts`. |
-| IMPLEMENTED | `REQ-WORLD-003`, `REQ-WORLD-004` | `src/features/build/BuildScreen.tsx`: `collidesWithVoxel` и осевое скольжение при коллизии. |
+| IMPLEMENTED | `REQ-WORLD-003`, `REQ-WORLD-004` | `src/domains/world/service.ts`: `playerIntersectsSolidVoxel` учитывает зазор над камерой. `src/features/build/BuildScreen.tsx`: осевое скольжение при коллизии. `src/tests/unit/world.test.ts`: проверки бокового столкновения и приближения к блоку снизу. |
 | IMPLEMENTED | `REQ-WORLD-005`, `REQ-WORLD-006`, `REQ-WORLD-007` | `src/features/build/BuildScreen.tsx`: `makeHotbarSlots`, `getSlotIconUrl`, hotbar render. |
 | IMPLEMENTED | `REQ-WORLD-008`, `REQ-WORLD-009` | `src/app/store.ts:placeVoxel/removeVoxel`, `src/tests/unit/appStore.test.ts`. |
 | IMPLEMENTED | `REQ-WORLD-010`, `REQ-WORLD-011` | `src/app/store.ts`: стартовый inventory `24` `block_brick_red`, `WORLD_SIZE_Y = 24`; `src/tests/unit/appStore.test.ts`, `src/tests/testUtils.ts`. |

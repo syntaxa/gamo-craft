@@ -5,6 +5,8 @@ import type { GridPosition, PlayerPhysicsState, PlayerTransformState, PosterPlac
 const DEFAULT_PLAYER_EYE_Y = 2.62;
 const PLAYER_HEIGHT = 1.62;
 const PLAYER_RADIUS = 0.32;
+// With a 70° vertical FOV and a 0.1 near plane, its vertical reach is at most 0.1221 units.
+const PLAYER_EYE_CLEARANCE = 0.125;
 const WORLD_RENDER_OFFSET = 12;
 const GRAVITY = -20;
 const JUMP_VELOCITY = 7.2;
@@ -86,7 +88,7 @@ export function playerIntersectsSolidVoxel(
   const minX = position.x - PLAYER_RADIUS;
   const maxX = position.x + PLAYER_RADIUS;
   const minY = position.y - PLAYER_HEIGHT;
-  const maxY = position.y;
+  const maxY = position.y + PLAYER_EYE_CLEARANCE;
   const minZ = position.z - PLAYER_RADIUS;
   const maxZ = position.z + PLAYER_RADIUS;
 
@@ -137,23 +139,23 @@ function findLandingEyeY(
   return landingEyeY;
 }
 
-function findCeilingEyeY(
+export function findCeilingEyeY(
   position: GridPosition,
   nextY: number,
   voxels: Array<GridPosition>,
 ): number | null {
-  const currentHeadY = position.y;
-  const nextHeadY = nextY;
   let ceilingEyeY: number | null = null;
 
   for (const voxel of voxels) {
-    if (!horizontallyOverlapsPlayer(position, voxel)) continue;
-
     const undersideY = voxel.y;
-    if (currentHeadY <= undersideY && nextHeadY >= undersideY) {
-      if (ceilingEyeY === null || undersideY < ceilingEyeY) {
-        ceilingEyeY = undersideY;
-      }
+    const maxEyeY = undersideY - PLAYER_EYE_CLEARANCE;
+    if (
+      position.y <= undersideY &&
+      nextY >= maxEyeY &&
+      horizontallyOverlapsPlayer(position, voxel) &&
+      (ceilingEyeY === null || maxEyeY < ceilingEyeY)
+    ) {
+      ceilingEyeY = maxEyeY;
     }
   }
 

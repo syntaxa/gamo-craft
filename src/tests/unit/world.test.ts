@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { PerspectiveCamera, Vector3 } from 'three';
 import { normalizeWorldState } from '../../app/store';
 import {
   canPlacePoster,
   createInitialWorld,
+  findCeilingEyeY,
   playerIntersectsSolidVoxel,
   placePosterInWorld,
   stepPlayerVerticalPhysics,
@@ -164,9 +166,29 @@ describe('world domain', () => {
         jumpRequested: frame === 0,
         isFlying: false,
       });
+      expect(jumping.position.y).toBeLessThanOrEqual(2.875);
     }
+  });
 
-    expect(jumping.position.y).toBeLessThanOrEqual(3);
+  it('blocks flight into the position where the camera clips the underside of a block', () => {
+    const position = { x: 7.8335, y: 2.9944, z: 5.1845 };
+    const ceiling = { x: 20, y: 3, z: 17 };
+    const camera = new PerspectiveCamera(70, 16 / 9, 0.1);
+    camera.position.set(position.x, position.y, position.z);
+    camera.rotation.set(0.4265, 0.4669, 0, 'YXZ');
+    const direction = camera.getWorldDirection(new Vector3());
+    const distanceToCeiling = (ceiling.y - position.y) / direction.y;
+    const hit = camera.position.clone().addScaledVector(direction, distanceToCeiling);
+
+    expect(Math.abs(hit.x - 8)).toBeLessThan(0.5);
+    expect(Math.abs(hit.z - 5)).toBeLessThan(0.5);
+    expect(distanceToCeiling).toBeLessThan(camera.near);
+    expect(playerIntersectsSolidVoxel(position, [ceiling])).toBe(true);
+
+    const restoredEyeY = findCeilingEyeY(position, position.y, [ceiling]);
+    expect(restoredEyeY).toBe(2.875);
+    expect((ceiling.y - restoredEyeY!) / direction.y).toBeGreaterThan(camera.near);
+    expect(playerIntersectsSolidVoxel({ ...position, y: restoredEyeY! }, [ceiling])).toBe(false);
   });
 
   it('detects a side collision with a solid block while the player is airborne', () => {

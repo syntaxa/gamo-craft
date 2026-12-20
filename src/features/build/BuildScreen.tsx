@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { KeyboardControls, useKeyboardControls, useTexture, type KeyboardControlsEntry } from '@react-three/drei';
 import {
@@ -20,7 +20,7 @@ import { useResourcePack } from '../../theme/useResourcePack';
 import resourceItemsCatalog from '../../content/catalogs/items.resources.v1.json';
 import posterItemsCatalog from '../../content/catalogs/items.posters.v1.json';
 import type { PlayerPhysicsState, PlayerTransformState, PosterPlacement } from '../../domains/world/model';
-import { canPlacePoster, playerIntersectsSolidVoxel, stepPlayerVerticalPhysics } from '../../domains/world/service';
+import { canPlacePoster, findCeilingEyeY, playerIntersectsSolidVoxel, stepPlayerVerticalPhysics } from '../../domains/world/service';
 import type { InventorySlot } from '../../domains/inventory/model';
 import {
   applyInventoryAction,
@@ -193,7 +193,13 @@ function PlayerController({
     lastPersistedPhysicsRef.current = playerPhysics;
   }, [playerPhysics]);
 
-useFrame(({ camera }, delta) => {
+  useFrame(({ camera }, delta) => {
+    // Restore clearance even when a saved camera starts under a ceiling while the world is paused.
+    const ceilingEyeY = findCeilingEyeY(camera.position, camera.position.y, voxels);
+    if (ceilingEyeY !== null && camera.position.y > ceilingEyeY) {
+      camera.position.y = ceilingEyeY;
+    }
+
     if (isWorldPaused || (!isKeyboardInputArmed && !hasTouchMovementInput())) {
       return;
     }
@@ -288,7 +294,7 @@ useFrame(({ camera }, delta) => {
       lastPersistedPhysicsRef.current = physicsRef.current;
       setPlayerPhysics(physicsRef.current);
     }
-  });
+  }, -1);
 
   return null;
 }
@@ -535,7 +541,7 @@ function Scene({
     [camera, isFlying, setPlayerTransform],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     camera.position.set(
       initialPlayerTransform.position.x,
       initialPlayerTransform.position.y,
@@ -1271,6 +1277,7 @@ const requestJump = useCallback(() => {
                 playerTransform.position.z,
               ],
               fov: 70,
+              near: 0.1,
             }}
           >
             <Scene
