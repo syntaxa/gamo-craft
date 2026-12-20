@@ -51,14 +51,14 @@ describe('EggsScreen', () => {
     expect(screen.queryByRole('dialog', { name: 'Открытие яйца' })).not.toBeInTheDocument();
   });
 
-  it('shows an error and keeps balance non-negative when there are not enough cat coins', async () => {
+  it('shows an error and keeps balance non-negative when there are not enough popucoins', async () => {
     const user = userEvent.setup();
     resetAppStore({ player: { currencyCatCoins: 0 } });
     render(<EggsScreen />);
 
     await user.click(screen.getByRole('button', { name: 'Открыть обычное яйцо' }));
 
-    expect(screen.getByText('Недостаточно котокоинов')).toBeInTheDocument();
+    expect(screen.getByText('Недостаточно попукойнов')).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Открытие яйца' })).not.toBeInTheDocument();
     expect(useAppStore.getState().player.currencyCatCoins).toBe(0);
   });
@@ -145,7 +145,7 @@ describe('EggsScreen', () => {
     expect(useAppStore.getState().player.currencyCatCoins).toBe(420);
     expect(useAppStore.getState().inventory.posters.poster_meme_cat_21).toBe(0);
     expect(useAppStore.getState().inventory.slots.filter((slot) => slot.itemKind === 'poster')).toHaveLength(0);
-    expect(screen.getByText('В инвентаре нет места — награда не выдана, котокоины возвращены')).toBeInTheDocument();
+    expect(screen.getByText('В инвентаре нет места — награда не выдана, попукойны возвращены')).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Открытие яйца' })).not.toBeInTheDocument();
   });
 

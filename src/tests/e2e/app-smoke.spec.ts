@@ -84,6 +84,6 @@ test('egg economy guardrail @smoke', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Яйца' }).click();
   await page.getByRole('button', { name: 'Открыть обычное яйцо' }).click();
-  await expect(page.getByText('Недостаточно котокоинов')).toBeVisible();
+  await expect(page.getByText('Недостаточно попукойнов')).toBeVisible();
   await expect(page.locator('.currency-badge')).toContainText('0');
 });

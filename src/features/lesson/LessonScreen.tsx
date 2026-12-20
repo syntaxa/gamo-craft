@@ -165,7 +165,7 @@ export function LessonScreen() {
     setRunning({
       type: 'math',
       title: MATH_CARD.title,
-      description: 'Сложение и вычитание. За правильные ответы даются котокоины.',
+      description: 'Сложение и вычитание. За правильные ответы даются попукойны.',
       rewardMode: 'basic',
     });
     setDone(null);
@@ -306,9 +306,7 @@ function startBronzeMathLesson() {
             </div>
             <div className="lesson-result-footer">
               <div className="lesson-card-reward">
-                <span className="coin lesson-card-coin" aria-hidden>
-                  CAT
-                </span>
+                <span className="coin lesson-card-coin" aria-hidden />
                 <span>{done.reward}</span>
               </div>
               <Button className="lesson-cta" onClick={() => setDone(null)}>
@@ -328,9 +326,7 @@ function startBronzeMathLesson() {
                   Войти в урок
                 </Button>
                 <div className="lesson-card-reward">
-                  <span className="coin lesson-card-coin" aria-hidden>
-                    CAT
-                  </span>
+                  <span className="coin lesson-card-coin" aria-hidden />
                   <span>{MATH_CARD.reward}</span>
                 </div>
               </div>
@@ -344,9 +340,7 @@ function startBronzeMathLesson() {
                   Войти в урок
                 </Button>
                 <div className="lesson-card-reward">
-                  <span className="coin lesson-card-coin" aria-hidden>
-                    CAT
-                  </span>
+                  <span className="coin lesson-card-coin" aria-hidden />
                   <span>{BRONZE_MATH_CARD.reward}</span>
                 </div>
               </div>
@@ -360,9 +354,7 @@ function startBronzeMathLesson() {
                   Войти в урок
                 </Button>
                 <div className="lesson-card-reward">
-                  <span className="coin lesson-card-coin" aria-hidden>
-                    CAT
-                  </span>
+                  <span className="coin lesson-card-coin" aria-hidden />
                   <span>{SILVER_MATH_CARD.reward}</span>
                 </div>
               </div>
@@ -377,9 +369,7 @@ function startBronzeMathLesson() {
                     Войти в урок
                   </Button>
                   <div className="lesson-card-reward">
-                    <span className="coin lesson-card-coin" aria-hidden>
-                      CAT
-                    </span>
+                    <span className="coin lesson-card-coin" aria-hidden />
                     <span>{card.baseReward}</span>
                   </div>
                 </div>
@@ -394,9 +384,7 @@ function startBronzeMathLesson() {
                   Войти в урок
                 </Button>
                 <div className="lesson-card-reward">
-                  <span className="coin lesson-card-coin" aria-hidden>
-                    CAT
-                  </span>
+                  <span className="coin lesson-card-coin" aria-hidden />
                   <span>{LEGENDARY_WORD_CARD.reward}</span>
                 </div>
               </div>
@@ -438,7 +426,7 @@ function startBronzeMathLesson() {
               <div className="lesson-spark lesson-spark-one">+</div>
               <div className="lesson-spark lesson-spark-two">=</div>
               <div className="lesson-spark lesson-spark-three">:</div>
-              <div className="lesson-cat">🐱</div>
+              <div className="lesson-parrot">🦜</div>
               <div className="lesson-coin-stack">
                 <span />
                 <span />

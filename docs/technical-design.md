@@ -463,8 +463,8 @@ export interface CurrencyTxn {
 }
 ```
 
-Для текущего 5-task UI `Математика - бронзовый` использует повышенную награду: `correctAnswer = 4`, `lessonAccuracy80 = 30`, максимум `50` котокоинов.
-Для текущего 5-task UI `Математика - серебряный` использует повышенную награду: `correctAnswer = 20`, `lessonAccuracy80 = 50`, максимум `150` котокоинов. Операции: `mul` (`a,b` в `2..9`, `a*b <= 20`) и `div` (частное и делитель в `2..9`, делимое `= частное * делитель`, всегда целое).
+Для текущего 5-task UI `Математика - бронзовый` использует повышенную награду: `correctAnswer = 4`, `lessonAccuracy80 = 30`, максимум `50` попукойнов.
+Для текущего 5-task UI `Математика - серебряный` использует повышенную награду: `correctAnswer = 20`, `lessonAccuracy80 = 50`, максимум `150` попукойнов. Операции: `mul` (`a,b` в `2..9`, `a*b <= 20`) и `div` (частное и делитель в `2..9`, делимое `= частное * делитель`, всегда целое).
 
 `orthography-1.v1.json`
 ```json
@@ -504,7 +504,7 @@ export interface CurrencyTxn {
   - `hard_soft_sign` — разделительный `ь` или `ъ`;
   - `double_consonants` — одна из удвоенных согласных.
 - `options` — ровно `6` уникальных букв: `1` верная + `5` дистракторов (правило-специфичные, например `жи -> ы`, `ча -> я`, `чу -> ю`, парная -> пара из `PAIRED_MAP`, `ь <-> ъ`), недостающие добираются случайными буквами алфавита.
-- Мини-урок из ровно `5` задач; награда `calculateLegendaryCardReward(correct, total)` = `round(150 * correct / total)`: максимум `150` котокоинов за `5/5`, пропорционально меньше вплоть до `0`.
+- Мини-урок из ровно `5` задач; награда `calculateLegendaryCardReward(correct, total)` = `round(150 * correct / total)`: максимум `150` попукойнов за `5/5`, пропорционально меньше вплоть до `0`.
 
 ## 5. Application use-cases (публичные API)
 Этот раздел описывает целевой application-слой. В текущей MVP-реализации рабочая оркестрация находится в React-экранах и `src/app/store.ts`; файлы `src/application/useCases/*.ts` и `src/features/*/use*Controller.ts` пока являются scaffold и не используются продуктивным UI.
@@ -790,6 +790,7 @@ interface PointerState {
 - Full inventory UI использует Minecraft-style baseline: main storage grid, visible hotbar row, item icons, stack counts, selected/hover states, drag-and-drop movement for whole stacks, visible carried-stack feedback under the pointer for drag/split operations, and large cells suitable for mouse and touch.
 - Full inventory закрывается клавишей `E`/`Esc`, повторной touch-кнопкой и тапом/кликом по фону за пределами модального окна (`inventory-overlay` onPointerDown с проверкой `target === currentTarget`).
 - UI результата урока показывает earned currency в формате `value + coin icon`.
+- Попукойны используют общий ресурс `coin_icon_popucoin.png` через CSS-переменную `--tex-coin`. Баланс в сохранениях хранится в поле `currencyCatCoins` для совместимости с существующими профилями.
 - `EggOpenModal` рендерит ленту призов и итоговый reward через классы витрины магазина: `shop-lot`, `shop-lot-iso`, `shop-cube-*`, `shop-lot-count`. `EggsScreen` открывает модалку после roll и выдачи награды.
 - `ShopScreen` рендерит боковые грани preview через `side`-текстуру и применяет `faceTextureRotationDeg.side` из resource-pack.
 
@@ -816,8 +817,8 @@ interface AnalyticsEvent {
 ## 12. Тестовая стратегия
 ## 12.1. Unit
 - Генерация задач математики (границы 1..20).
-- Генерация задач `Математика - бронзовый`: только сложение, границы до `40`, повышенная награда до `50` котокоинов в текущем 5-task flow.
-- Генерация задач `Математика - серебряный`: только умножение и деление, диапазон до `20` (множители `2..9`, произведение/делимое `<= 20`, деление без остатка), чередование операций и повышенная награда до `150` котокоинов в текущем 5-task flow.
+- Генерация задач `Математика - бронзовый`: только сложение, границы до `40`, повышенная награда до `50` попукойнов в текущем 5-task flow.
+- Генерация задач `Математика - серебряный`: только умножение и деление, диапазон до `20` (множители `2..9`, произведение/делимое `<= 20`, деление без остатка), чередование операций и повышенная награда до `150` попукойнов в текущем 5-task flow.
 - Генерация задач орфографии (`choice_3`) с инвариантом: ровно `1` правильный вариант и `2` distractor-варианта.
 - Генерация задач `Учим слова - Легендарно` (`letter_gap`): ровно `5` задач, `6` уникальных вариантов букв, верная буква восстанавливает слово из `stem`; награда `calculateLegendaryCardReward` = `150/120/90/30/0` для `5/4/3/1/0` верных ответов из `5`.
 - Расчет наград за урок и серии.
@@ -831,18 +832,18 @@ interface AnalyticsEvent {
 - Экран урока: прохождение 5 задач и получение результата.
 - Экран урока: повторное нажатие «Начать мини-урок» генерирует новый набор задач.
 - Экран орфографии: рендер `3` вариантов написания слова и проверка выбора корректного варианта.
-- Экран урока: карточка `Учим слова - Легендарно` запускает урок `letter_gap` из `5` заданий по `6` вариантов букв, валюта меняется в пределах `100..250` котокоинов.
+- Экран урока: карточка `Учим слова - Легендарно` запускает урок `letter_gap` из `5` заданий по `6` вариантов букв, валюта меняется в пределах `100..250` попукойнов.
 - Экран урока: карточка `Математика - бронзовый` доступна сразу и запускает сложение до `40`.
 - Экран магазина: покупка при достаточном/недостаточном балансе.
 - Экран яиц: корректное отображение результата открытия.
-- Экран яиц: `egg_meme` стоит `200` котокоинов и выдает poster item категории `cats`; `egg_sbear` стоит `400` котокоинов и выдает poster item категории `sbearadventure`; `egg_parrot` стоит `500` котокоинов и выдает poster item категории `parrot`. Если награда не помещается в инвентарь, котокоины возвращаются и показывается сообщение об ошибке (награда не теряется молча).
+- Экран яиц: `egg_meme` стоит `200` попукойнов и выдает poster item категории `cats`; `egg_sbear` стоит `400` попукойнов и выдает poster item категории `sbearadventure`; `egg_parrot` стоит `500` попукойнов и выдает poster item категории `parrot`. Если награда не помещается в инвентарь, попукойны возвращаются и показывается сообщение об ошибке (награда не теряется молча).
 - Экран инвентаря: базовые операции со стаками работают для блоков, ресурсов и poster items.
 
 ## 12.3. E2E
 Сценарий `happy path`:
 1. Стартовый профиль.
 2. Пройти урок.
-3. Получить кото-монетки.
+3. Получить попукойны.
 4. Купить яйцо.
 5. Открыть яйцо.
 6. Купить ресурсы.
@@ -864,7 +865,7 @@ interface AnalyticsEvent {
 ## Sprint 1
 - Scaffold проекта, стор, маршруты, каталоги.
 - Базовая IndexedDB.
-- Экран профиля с балансом кото-монеток.
+- Экран профиля с балансом попукойнов.
 
 ## Sprint 2
 - Learning module `math-1`.
@@ -896,7 +897,7 @@ interface AnalyticsEvent {
 ## 16. Критерии готовности к реализации
 Разработка может стартовать, если:
 1. Утверждены каталоги `v1`.
-2. Подтверждены формулы наград в кото-монетках.
+2. Подтверждены формулы наград в попукойнах.
 3. Подтвержден рендерер Three.js + R3F для FPV.
 4. Согласованы размеры мира в MVP (например, 32x32x32).
 
@@ -970,7 +971,7 @@ type ResourcePackSpec = {
 - Единый структурированный реестр требований: `docs/requirements-registry.md`.
 - Версия в профиле берется из `package.json` во время сборки. Снимок в LocalStorage хранит состояние игры. `src/main.tsx` регистрирует service worker через `virtual:pwa-register`, чтобы открытое окно перезагружалось после активации нового билда.
 - Текущий контракт Build UI: `VirtualJoystick` рендерится только при `matchMedia('(pointer: coarse)')`; `touchInput.movement` читается общим control-контуром BuildScreen; свайп-обзор и тап-действие обрабатываются pointer-событиями канваса; кнопки полета/вверх-вниз/инвентаря меняют `isFlying`/открывают инвентарь.
-- PWA: `vite.config.ts` подключает `vite-plugin-pwa` (mode `generateSW`, `registerType: 'autoUpdate'`, manifest с иконками 192/512/maskable и `apple-touch-icon-180`, `navigateFallback: 'index.html'`, `cleanupOutdatedCaches: true`, devOptions для dev); иконки генерируются `npm run icons` через `scripts/generate-icons.mjs` (растеризация `public/resource-packs/cartoon-blocky-v1/ui/coin_icon_kotocoin.svg` пакетом `@resvg/resvg-js`); генерируемый `dev-dist` исключен из eslint.
+- PWA: `vite.config.ts` подключает `vite-plugin-pwa` (mode `generateSW`, `registerType: 'autoUpdate'`, manifest с иконками 192/512/maskable и `apple-touch-icon-180`, `navigateFallback: 'index.html'`, `cleanupOutdatedCaches: true`, devOptions для dev); иконки генерируются `npm run icons` через `scripts/generate-icons.mjs` (растеризация `public/resource-packs/cartoon-blocky-v1/ui/coin_icon_popucoin.png` пакетом `@resvg/resvg-js`); генерируемый `dev-dist` исключен из eslint.
 - Деплой на GitHub Pages: `vite.config.ts` берёт `base` из env `BASE_PATH` (локально/dev — `/`, в workflow деплоя задаётся `/gamo-craft`), `.github/workflows/deploy-pages.yml` (npm `ci` -> `icons` -> `build` с `BASE_PATH` -> копия `dist/index.html` в `dist/404.html` для SPA-маршрутов BrowserRouter -> `upload-pages-artifact` -> `deploy-pages`); источник Pages должен быть «GitHub Actions» (не «Deploy from branch», который публикует сырой репозиторий без сборки). `BrowserRouter` в `src/main.tsx` получает `basename` из `import.meta.env.BASE_URL` (без хвостового слэша) — без него в подкаталоге `/gamо-craft/` роутер уходил в fallback-роут и редиректил на корень сайта. Все runtime-ссылки на ассеты resource-pack строятся base-aware хелпером `packAsset()` в `src/theme/resourcePacks.ts` (`import.meta.env.BASE_URL` + относительный путь внутри пакета): абсолютные URL нужны, т.к. `url()` внутри CSS-переменных резолвится по месту использования во внешнем bundled stylesheet (в `assets/`), а не относительно документа; шрифт пакета загружается через `FontFace` API в `applyResourcePack`. Постеры (`assets/posters/...`) остаются документ-относительными — они идут только в `img src`.
 - При `placeBlock` списывается не только `blocks`, но и соответствующий `resources`-остаток.
 - Награды из обычных строительных яиц добавляются только в `blocks` без прироста `resources`; poster-награды добавляются в poster item kind.

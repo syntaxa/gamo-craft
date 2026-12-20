@@ -16,7 +16,7 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 `docs/requirements-registry.md` является каноническим источником требований для тестового покрытия. При заведении или изменении тестов нужно сначала проверить активные `REQ-*` в реестре и убедиться, что для каждого продуктового инварианта есть хотя бы один уровень покрытия: unit, component/integration, e2e, CI/контентная валидация или явно зафиксированная ручная проверка.
 
 ## 2. Цели
-- Защитить ключевой цикл MVP: `урок -> кото-монетки -> яйца -> FPV-строительство -> сохранение`.
+- Защитить ключевой цикл MVP: `урок -> попукойны -> яйца -> FPV-строительство -> сохранение`.
 - Быстро ловить регрессии в экономике, генерации заданий, луте, строительстве и сохранениях.
 - Покрыть обе учебные программы: `math-1` и `orthography-1`.
 - Поддерживать предсказуемую скорость разработки: быстрые unit, стабильные component/integration, минимальный набор e2e.
@@ -48,7 +48,7 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 - `math-1`: сложение и вычитание в диапазоне до 20, для вычитания `a >= b`;
 - `orthography-1`: каждая задача имеет тип `choice_3`, ровно `3` уникальных варианта, `1` правильный ответ и `2` distractor-варианта;
 - distractor-варианты не совпадают со словарными корректными словами и проходят rule-plausibility фильтр;
-- баланс кото-монеток и количества предметов не уходят ниже нуля;
+- баланс попукойнов и количества предметов не уходят ниже нуля;
 - лут из яйца ссылается на существующий строительный `block`;
 - `placeBlock` списывает ресурс/блок, `removeBlock` возвращает ресурс в инвентарь;
 - стартовый инвентарь после bootstrap/reset содержит `24` `block_brick_red`;
@@ -57,17 +57,17 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 - hotbar и full inventory используют одни и те же данные инвентаря; перемещение между слотами не меняет количество предметов;
 - overflow-инвентарь не теряет новые ресурсы, когда hotbar заполнен;
 - операции inventory management поддерживают swap, merge compatible stacks, split stack и child-safe delete slot;
-- `block_glass` есть в каталоге ресурсов, продается в магазине как `10` блоков за `50` котокоинов и ссылается на texture asset ресурс-пака.
+- `block_glass` есть в каталоге ресурсов, продается в магазине как `10` блоков за `50` попукойнов и ссылается на texture asset ресурс-пака.
 - Minecraft-style inventory supports baseline stack operations: pickup/place, swap, merge, split, delete slot, and hotbar synchronization with the same inventory data.
 - Build physics supports a grounded-only single jump and continuous falling; falling must not teleport the player to the next lower surface, and jumps must not move the player through the underside of a solid block.
-- `egg_meme` costs `200` котокоинов and grants local poster items of category `cats` that can be stored in inventory.
-- `egg_sbear` costs `400` котокоинов and grants local poster items of category `sbearadventure` that can be stored in inventory.
-- `egg_parrot` costs `500` котокоинов and grants local poster items of category `parrot` that can be stored in inventory.
+- `egg_meme` costs `200` попукойнов and grants local poster items of category `cats` that can be stored in inventory.
+- `egg_sbear` costs `400` попукойнов and grants local poster items of category `sbearadventure` that can be stored in inventory.
+- `egg_parrot` costs `500` попукойнов and grants local poster items of category `parrot` that can be stored in inventory.
 - лента открытия яйца (`src/features/eggs/reel.ts`): `easeOutQuart` монотонно убывает от `1` до `0`; `buildReelSequence` содержит каждый приз пула минимум один раз и ставит выигрыш строго на `stopIndex`; `reelOffset` центрирует выигрыш под указателем в финальном смещении; `resolveReelTransforms` выдает корректный набор смещений для всех переходов ленты.
 - Poster placement accepts only vertical faces, previews a `2x2` wireframe, requires one supporting block face, rejects overlap with existing posters, decor, or solid blocks, and does not consume inventory on invalid placement.
-- `Математика - бронзовый` is available immediately, generates addition tasks up to `40`, and can award up to `50` котокоинов in the current 5-task lesson flow.
-- `Математика - серебряный` is available immediately, generates only multiplication and division tasks in the range up to `20` (operands `2..9`, product/dividend `<= 20`, exact division), alternates operations, and can award up to `150` котокоинов in the current 5-task lesson flow.
-- `Учим слова - Легендарно` is available immediately, generates `5` `letter_gap` tasks (a word with one hidden letter as a `stem` with `_` gap, `6` unique letter options per task), and scales the reward with correct answers up to `150` котокоинов (`150` for `5/5`, `120` for `4/5`, `90` for `3/5`, `0` for `0/5`).
+- `Математика - бронзовый` is available immediately, generates addition tasks up to `40`, and can award up to `50` попукойнов in the current 5-task lesson flow.
+- `Математика - серебряный` is available immediately, generates only multiplication and division tasks in the range up to `20` (operands `2..9`, product/dividend `<= 20`, exact division), alternates operations, and can award up to `150` попукойнов in the current 5-task lesson flow.
+- `Учим слова - Легендарно` is available immediately, generates `5` `letter_gap` tasks (a word with one hidden letter as a `stem` with `_` gap, `6` unique letter options per task), and scales the reward with correct answers up to `150` попукойнов (`150` for `5/5`, `120` for `4/5`, `90` for `3/5`, `0` for `0/5`).
 
 Цель покрытия:
 - доменные модули: >= 90% line coverage;
@@ -77,15 +77,15 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 Тестируем React-экраны с реальным Zustand-store и реальными доменными модулями. До переноса логики в `src/application/useCases` UI-сценарии проверяются через фактический путь `screen -> store/domain`:
 - `LessonScreen`: прохождение математического мини-урока, результат, начисление валюты один раз;
 - `LessonScreen`: карточки `Учим слова - Легко/Средне/Сложно`, генерация `3` заданий `choice_3`, расчет награды `20/40/80` со штрафами за ошибки;
-- `LessonScreen`: карточка `Математика - серебряный` запускает урок умножения/деления до `20` (знаки `×` и `:`), решается 5 задач, начисляется награда `150` котокоинов;
-- `LessonScreen`: карточка `Учим слова - Легендарно` запускает урок `letter_gap` из `5` заданий по `6` вариантов букв в каждом, начисляется награда в пределах `100..250` котокоинов;
+- `LessonScreen`: карточка `Математика - серебряный` запускает урок умножения/деления до `20` (знаки `×` и `:`), решается 5 задач, начисляется награда `150` попукойнов;
+- `LessonScreen`: карточка `Учим слова - Легендарно` запускает урок `letter_gap` из `5` заданий по `6` вариантов букв в каждом, начисляется награда в пределах `100..250` попукойнов;
 - `EggsScreen`: покупка яйца, выдача FPV-награды, модальная анимация «лента призов» (спин `3000ms` -> подсветка `900ms` -> карточка награды `2000ms` -> fade-out `800ms` -> закрытие модалки), отказ при недостатке монет и при полном инвентаре (рефанд); анимация проигрывается даже при `prefers-reduced-motion`;
 - `BuildScreen`: выбор блока, установка/удаление, расход и возврат инвентаря;
 - `BuildScreen hotbar`: слот 1 = ластик, слоты 2-9 читаются из общего `inventory.slots` и могут содержать блоки или poster items, поведение пустого слота при пустом инвентаре;
 - `BuildScreen full inventory`: клавиша `E` открывает/закрывает инвентарь, `Esc` закрывает его, camera controls при открытии отпускаются/ставятся на паузу;
 - `Inventory UI`: storage grid, hotbar row, selected/hover states, stack counts, delete slot с подтверждением;
 - `ShopScreen`: покупка при достаточном и недостаточном балансе;
-- `ShopScreen`: покупка `10` `block_glass` за `50` котокоинов и отображение стеклянного блока как semi-transparent preview с рамкой;
+- `ShopScreen`: покупка `10` `block_glass` за `50` попукойнов и отображение стеклянного блока как semi-transparent preview с рамкой;
 - App Shell: роутинг и базовая навигация между `Мир`, `Учеба`, `Магазин`, `Яйца`, `Профиль`.
 - `ProfileScreen`: сохранение полного состояния в файл (download) и восстановление из файла с подтверждением; невалидный файл отклоняется без изменения store.
 
@@ -97,7 +97,7 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 
 1. `happy-path-mvp`
 - пройти урок;
-- получить кото-монетки;
+- получить попукойны;
 - купить яйцо;
 - получить FPV-блок;
 - поставить блок в мире;
@@ -121,9 +121,9 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 - отдельная проверка: блок, поставленный непосредственно перед закрытием вкладки, восстанавливается из LocalStorage-снимка, если IndexedDB не успела записаться.
 
 6. `egg-flow` (`src/tests/e2e/egg-flow.spec.ts`)
-- открытие `Super bear` яйца при достаточном балансе: списывается `400` котокоинов, постер категории `sbearadventure` попадает в инвентарь (постеры + слот);
-- открытие котового яйца: списывается `200` котокоинов, мемный постер попадает в инвентарь;
-- открытие яйца без средств: баланс не меняется, показывается `Недостаточно котокоинов`.
+- открытие `Super bear` яйца при достаточном балансе: списывается `400` попукойнов, постер категории `sbearadventure` попадает в инвентарь (постеры + слот);
+- открытие котового яйца: списывается `200` попукойнов, мемный постер попадает в инвентарь;
+- открытие яйца без средств: баланс не меняется, показывается `Недостаточно попукойнов`.
 
 5. `orthography-card-flow`
 - открыть `Учим слова - Легко`;
@@ -141,7 +141,7 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 
 7. `glass-block-flow`
 - купить стеклянные блоки в магазине;
-- проверить списание `50` котокоинов и добавление `10` `block_glass`;
+- проверить списание `50` попукойнов и добавление `10` `block_glass`;
 - поставить стеклянный блок в мире;
 - перезагрузить страницу;
 - проверить восстановление блока и инвентаря.
@@ -158,7 +158,7 @@ E2E smoke-набор находится в `src/tests/e2e` и запускает
 
 ## 6. Что считаем критичным в MVP
 Обязательные инварианты, которые должны быть тестами:
-- баланс кото-монеток никогда не отрицательный;
+- баланс попукойнов никогда не отрицательный;
 - награда урока начисляется один раз за сессию;
 - награды из яиц в MVP всегда применимы в FPV-строительстве;
 - блок нельзя поставить без ресурса в инвентаре;

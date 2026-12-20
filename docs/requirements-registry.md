@@ -34,7 +34,7 @@
 | IMPLEMENTED | `REQ-LEARN-001`, `REQ-LEARN-002`, `REQ-LEARN-003`, `REQ-LEARN-004` | `src/domains/learning/service.ts`, `src/features/lesson/LessonScreen.tsx`, `src/tests/unit/learning.test.ts`, `src/tests/component/lesson.test.tsx`. |
 | IMPLEMENTED | `REQ-LEARN-005`, `REQ-LEARN-006`, `REQ-LEARN-007`, `REQ-LEARN-008` | `src/content/learning/orthography-1.v1.json`, `src/domains/learning/generators/orthography.ts`, `src/tests/unit/learning.test.ts`. |
 | IMPLEMENTED | `REQ-LEARN-009`, `REQ-LEARN-010`, `REQ-LEARN-011`, `REQ-LEARN-012`, `REQ-LEARN-013` | `src/features/lesson/LessonScreen.tsx`, `src/tests/component/lesson.test.tsx`, `src/tests/e2e/app-smoke.spec.ts`. |
-| IMPLEMENTED | `REQ-ECO-001`, `REQ-ECO-002` | `src/app/store.ts`, `src/features/shop/ShopScreen.tsx`, `src/features/eggs/EggsScreen.tsx`, `src/tests/component/shop.test.tsx`, `src/tests/component/eggs.test.tsx`. |
+| IMPLEMENTED | `REQ-ECO-001`, `REQ-ECO-002` | `src/shared/ui/CurrencyBadge.tsx`, `src/theme/resourcePacks.ts`, `src/app/store.ts`, `src/features/shop/ShopScreen.tsx`, `src/features/eggs/EggsScreen.tsx`, `src/tests/component/shop.test.tsx`, `src/tests/component/eggs.test.tsx`. |
 | IMPLEMENTED | `REQ-ECO-003` | `src/app/store.ts:addBlockRewardItem`; `src/tests/unit/appStore.test.ts`; `src/tests/component/eggs.test.tsx`. |
 | IMPLEMENTED | `REQ-ECO-004`, `REQ-ECO-005` | `src/features/lesson/LessonScreen.tsx`, `src/domains/learning/service.ts`, `src/tests/unit/learning.test.ts`, `src/tests/component/lesson.test.tsx`. |
 | IMPLEMENTED | `REQ-ECO-006` | `src/features/shop/ShopScreen.tsx`, `src/content/catalogs/shop.v1.json`, `src/tests/unit/catalogs.test.ts`, `src/tests/component/shop.test.tsx`, `src/tests/e2e/app-smoke.spec.ts`. |
@@ -58,7 +58,7 @@
 | IMPLEMENTED | `REQ-UI-004`, `REQ-UI-005` | `src/features/build/BuildScreen.tsx`, `src/styles.css`, `src/tests/unit/inventorySlotActions.test.ts`. |
 | IMPLEMENTED | `REQ-VIS-001`, `REQ-VIS-002`, `REQ-VIS-004`, `REQ-VIS-005`, `REQ-VIS-006`, `REQ-VIS-007`, `REQ-VIS-008`, `REQ-VIS-009` | `src/theme/resourcePacks.ts`, `src/theme/applyResourcePack.ts`, `src/features/build/BuildScreen.tsx`, `src/styles.css`. |
 | IMPLEMENTED | `REQ-PLAT-002` | `playwright.config.ts` (проект `tablet-chromium` = Galaxy Tab S9 landscape, hasTouch), `src/tests/e2e/tablet-touch.spec.ts` — приемочное покрытие Android-планшета. |
-| IMPLEMENTED | `REQ-PLAT-003`, `REQ-TECH-008` | `vite.config.ts` (VitePWA: generateSW, registerType autoUpdate, manifest, navigateFallback, cleanupOutdatedCaches), `public/icons/*` (сгенерены из `coin_icon_kotocoin.svg` скриптом `scripts/generate-icons.mjs`, npm-run `icons`), `index.html` (meta viewport-render, mobile-web-app-capable, apple-*); сборка генерирует `dist/sw.js` + `manifest.webmanifest` (precache), офлайн-загрузка проверена на `vite preview`. |
+| IMPLEMENTED | `REQ-PLAT-003`, `REQ-TECH-008` | `vite.config.ts` (VitePWA: generateSW, registerType autoUpdate, manifest, navigateFallback, cleanupOutdatedCaches), `public/icons/*` (сгенерены из `coin_icon_popucoin.png` скриптом `scripts/generate-icons.mjs`, npm-run `icons`), `index.html` (meta viewport-render, mobile-web-app-capable, apple-*); сборка генерирует `dist/sw.js` + `manifest.webmanifest` (precache), офлайн-загрузка проверена на `vite preview`. |
 | IMPLEMENTED | `REQ-UI-006`, `REQ-UI-007` | `src/styles.css` (`.app-shell` height `100dvh`/grid `auto 1fr`, `.main-nav-row`, `.build-stage` flex:1 + min-height:0, `@media (pointer: coarse)` скрывает подсказки клавиатуры и HUD-карточку; touch-чип удален), `src/features/build/BuildScreen.tsx`, `src/tests/e2e/tablet-touch.spec.ts`. |
 | PARTIAL | `REQ-PROD-002`, `REQ-VIS-003` | Основной цикл и desktop/tablet-ориентированные экраны есть, но нет полного приемочного покрытия для всей продуктовой петли и юридической проверки всех ассетов. |
 | IMPLEMENTED | `REQ-INPUT-006`, `REQ-WORLD-023`, `REQ-WORLD-024`, `REQ-VIS-013` | `src/domains/world/service.ts:stepPlayerVerticalPhysics` реализует grounded-only jump, покадровое gravity-driven падение, посадку на верхние грани и остановку подъема о нижние грани твердых блоков; `src/features/build/BuildScreen.tsx` вызывает физику в кадре, обрабатывает `Space` и touch-кнопку прыжка; `src/tests/unit/world.test.ts` покрывает стартовую физику, запрет air-jump, непрерывное падение до приземления, посадку на подвешенный блок и запрет входа в подвешенный блок снизу. |
@@ -83,7 +83,7 @@
 6. `REQ-INPUT-004` При потере фокуса окна/вкладки в Build-режиме мир должен переходить на паузу и сбрасывать состояние зажатых клавиш, чтобы исключить бесконечное движение.
 7. `REQ-INPUT-005` На desktop клавиша `E` переключает полный экран инвентаря. Открытие инвентаря отпускает/ставит на паузу Build camera controls; повторное нажатие `E` или `Esc` закрывает инвентарь и возвращает предыдущий Build interaction mode.
 8. `REQ-INPUT-006` Build mode должен поддерживать одинарный прыжок: `Space` на desktop и эквивалентный touch-control на устройствах с coarse pointer.
-9. `REQ-PLAT-003` Игра должна быть доступна как устанавливаемое PWA: manifest + service worker (generateSW), кэширование статики с офлайн-доступом к приложению и маршрутам, автообновление (`autoUpdate`), иконки приложения на основе игрового ассета котокоины.
+9. `REQ-PLAT-003` Игра должна быть доступна как устанавливаемое PWA: manifest + service worker (generateSW), кэширование статики с офлайн-доступом к приложению и маршрутам, автообновление (`autoUpdate`), иконки приложения на основе игровой иконки попукойна.
 10. `REQ-INPUT-007` На устройствах с coarse pointer левый виртуальный джойстик управляет движением (вперед/назад/вправо/влево) с мертвой зоной по центру.
 11. `REQ-INPUT-008` Свайп по окну мира на touch-устройстве вращает камеру (обзор); тач-обзор не конфликтует с джойстиком.
 12. `REQ-INPUT-009` Короткий тап по окну мира на touch-устройстве выполняет действие выбранного слота hotbar (постановка/удаление блока) — аналог ЛКМ на desktop.
@@ -94,7 +94,7 @@
 ## 3. Обучение
 1. `REQ-LEARN-001` Обучение MVP: сложение/вычитание до 20.
 2. `REQ-LEARN-002` Мини-урок содержит 5-10 задач.
-3. `REQ-LEARN-003` После завершения мини-урока экран результата должен показывать количество полученных котокоинов и иконку валюты.
+3. `REQ-LEARN-003` После завершения мини-урока экран результата должен показывать количество полученных попукойнов и иконку валюты.
 4. `REQ-LEARN-004` Каждое нажатие «Начать мини-урок» должно запускать новую генерацию набора задач для проверки (без повторного использования предыдущего набора).
 5. `REQ-LEARN-005` Program `orthography-1` uses task format `choice_3`: exactly `3` options per task (`1` correct + `2` orthography distractors).
 6. `REQ-LEARN-006` Distractor generation in `orthography-1` must support 8 rule groups: `zhi_shi`, `cha_sha`, `chu_shu`, `unstressed_vowel_root`, `paired_consonants`, `unpronounceable_consonants`, `hard_soft_sign`, `double_consonants`.
@@ -114,23 +114,23 @@
 20. `REQ-LEARN-020` `Учим слова - Легендарно` uses task format `letter_gap`: a word with exactly one hidden letter shown as a `stem` with `_` gap, exactly `6` letter options per task (`1` correct + `5` distractors), and a mini-lesson of exactly `5` tasks.
 
 ## 4. Экономика и яйца
-1. `REQ-ECO-001` Игровая валюта: кото-монетки.
-2. `REQ-ECO-002` Кото-монетки тратятся на ресурсы и яйца.
+1. `REQ-ECO-001` Игровая валюта называется «Попукойны». Её символ — золотая монета с синим попугаем.
+2. `REQ-ECO-002` Попукойны тратятся на ресурсы и яйца.
 3. `REQ-ECO-003` Награды из яиц пополняют только строительные блоки (`inventory.blocks`) и не увеличивают `inventory.resources`, если конкретный тип награды не описан как отдельный inventory item kind.
-4. `REQ-ECO-004` Orthography card base rewards are fixed to `20`/`40`/`80` cat coins for easy/medium/hard.
+4. `REQ-ECO-004` Orthography card base rewards are fixed to `20`/`40`/`80` popucoins for easy/medium/hard.
 5. `REQ-ECO-005` Orthography card reward penalties depend on mistakes count: `0` mistakes -> `100%` reward; `1` mistake -> `-10%`; `2` mistakes -> `-30%`; `3` mistakes -> `0` reward.
-6. `REQ-ECO-006` Shop must sell `10` `block_glass` blocks for `50` cat coins.
-7. `REQ-ECO-007` `Математика - бронзовый` rewards are increased above the hardest existing math lesson: current implementation target is up to `50` cat coins per 5-task mini-lesson via `4` cat coins per correct answer plus `30` cat coins bonus at `80%+` accuracy.
-8. `REQ-ECO-008` `Математика - серебряный` rewards are increased above the bronze level: `20` cat coins per correct answer plus `50` cat coins bonus at `80%+` accuracy, максимум `150` котокоинов за 5-задачный мини-урок.
-9. `REQ-ECO-009` `Учим слова - Легендарно` reward scales proportionally with the number of correct answers in a 5-task mini-lesson: `150` cat coins for `5/5`, `120` for `4/5`, `90` for `3/5`, `60` for `2/5`, `30` for `1/5`, `0` for `0/5`.
+6. `REQ-ECO-006` Shop must sell `10` `block_glass` blocks for `50` popucoins.
+7. `REQ-ECO-007` `Математика - бронзовый` rewards are increased above the hardest existing math lesson: current implementation target is up to `50` popucoins per 5-task mini-lesson via `4` popucoins per correct answer plus `30` popucoins bonus at `80%+` accuracy.
+8. `REQ-ECO-008` `Математика - серебряный` rewards are increased above the bronze level: `20` popucoins per correct answer plus `50` popucoins bonus at `80%+` accuracy, максимум `150` попукойнов за 5-задачный мини-урок.
+9. `REQ-ECO-009` `Учим слова - Легендарно` reward scales proportionally with the number of correct answers in a 5-task mini-lesson: `150` popucoins for `5/5`, `120` for `4/5`, `90` for `3/5`, `60` for `2/5`, `30` for `1/5`, `0` for `0/5`.
 8. `REQ-EGG-001` После открытия яйца запускается модальная анимация ленты призов; после остановки ленты награда отображается внутри модального окна карточкой в стиле витрины магазина (изометрический preview + количество).
 9. `REQ-EGG-002` Карточка награды внутри модального окна запускает плавное исчезновение через `2` секунды, после чего модальное окно закрывается.
 10. `REQ-EGG-003` Common egg loot table must include `block_coin` (`Монетный блок`) so the block can be obtained from eggs and used in build mode.
-11. `REQ-EGG-007` A new expensive egg type `egg_meme` (`Котовое яйцо`) must be available for `200` cat coins.
+11. `REQ-EGG-007` A new expensive egg type `egg_meme` (`Котовое яйцо`) must be available for `200` popucoins.
 12. `REQ-EGG-008` `egg_meme` rewards must be poster items with meme cat images of category `cats` from a curated local asset set provided to the project; the game must not load external meme images at runtime.
-13. `REQ-EGG-009` A new expensive egg type `egg_sbear` (`Super bear`) must be available for `400` cat coins and reward poster items of category `sbearadventure`.
-14. `REQ-EGG-012` A new expensive egg type `egg_parrot` (`Яйцо попугая`) must be available for `500` cat coins and reward poster items of category `parrot` from a curated local asset set; the game must not load external meme images at runtime.
-15. `REQ-EGG-010` Если награда из яйца не помещается в инвентарь (нет свободных слотов или стек достиг лимита), котокоины должны возвращаться игроку и отображаться сообщение; награда не должна теряться молча.
+13. `REQ-EGG-009` A new expensive egg type `egg_sbear` (`Super bear`) must be available for `400` popucoins and reward poster items of category `sbearadventure`.
+14. `REQ-EGG-012` A new expensive egg type `egg_parrot` (`Яйцо попугая`) must be available for `500` popucoins and reward poster items of category `parrot` from a curated local asset set; the game must not load external meme images at runtime.
+15. `REQ-EGG-010` Если награда из яйца не помещается в инвентарь (нет свободных слотов или стек достиг лимита), попукойны должны возвращаться игроку и отображаться сообщение; награда не должна теряться молча.
 16. `REQ-EGG-011` Анимация открытия яйца имитирует спин рандомайзера: лента призов данного типа яйца прокручивается горизонтально через экран под неподвижным указателем в центре; призы расставлены в случайном порядке и могут повторяться (каждый приз пула присутствует минимум один раз); скорость прокрутки постепенно снижается и останавливается; приз, оказавшийся под указателем в момент остановки, считается выпавшим из яйца.
 
 ## 5. Мир, строительство и инвентарь
@@ -191,7 +191,7 @@
 20. `REQ-UI-006` Окно Build (FPV) должно заполнять всю свободную высоту экрана под главным меню: панель навигации с индикатором валюты остается видимой, карточка-подпись и текстовые подсказки не съедают высоту окна мира.
 21. `REQ-UI-007` На устройствах с coarse pointer скрываются подписи управления клавиатурой, desktop-подсказки и карточка HUD; компактная touch-подсказка поверх окна мира не показывается; главное меню (панель навигации + индикатор валюты) остается видимым.
 22. `REQ-UI-008` На главном экране не отображается заголовок/бренд с версией приложения; версия приложения показывается на экране «Профиль».
-23. `REQ-UI-009` Индикатор котокоинов размещается в одной строке с главной навигацией и не перекрывается пунктами меню при прокрутке.
+23. `REQ-UI-009` Индикатор попукойнов размещается в одной строке с главной навигацией и не перекрывается пунктами меню при прокрутке.
 
 ## 7. Технические ограничения и качество
 1. `REQ-TECH-001` Стек: React + TypeScript + Vite.
@@ -201,4 +201,4 @@
 5. `REQ-TECH-005` Offline lexicon pipeline must include commands `orth:build`, `orth:validate`, `orth:program` and produce `src/content/learning/orthography-1.v1.json`.
 6. `REQ-TECH-006` QA sample mode must be available via `orth:samples` and save JSON batches to `tmp/orthography/samples/`.
 7. `REQ-TECH-007` If a word cannot produce 2 valid distractors after filtering, it must not be emitted into a lesson/sample batch.
-8. `REQ-TECH-008` PWA настраивается через `vite-plugin-pwa` (mode `generateSW`, registerType `autoUpdate`, `navigateFallback` на `/index.html`, `cleanupOutdatedCaches`, devOptions для dev-режима); иконки генерируются npm-скриптом `icons` из `coin_icon_kotocoin.svg` через `@resvg/resvg-js`; сгенерированный `dev-dist` исключен из линта.
+8. `REQ-TECH-008` PWA настраивается через `vite-plugin-pwa` (mode `generateSW`, registerType `autoUpdate`, `navigateFallback` на `/index.html`, `cleanupOutdatedCaches`, devOptions для dev-режима); иконки генерируются npm-скриптом `icons` из `coin_icon_popucoin.png` через `@resvg/resvg-js`; сгенерированный `dev-dist` исключен из линта.

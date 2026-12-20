@@ -72,7 +72,7 @@ export function EggsScreen() {
 
   function openEgg(priceCatCoins: number, pool: EggReward[]) {
     if (!spend(priceCatCoins)) {
-      setErrorMessage('Недостаточно котокоинов');
+      setErrorMessage('Недостаточно попукойнов');
       setActiveEgg(null);
       return;
     }
@@ -80,7 +80,7 @@ export function EggsScreen() {
     const reward = rollReward(pool);
     if (!reward || !grantReward(reward)) {
       addCatCoins(priceCatCoins);
-      setErrorMessage('В инвентаре нет места — награда не выдана, котокоины возвращены');
+      setErrorMessage('В инвентаре нет места — награда не выдана, попукойны возвращены');
       setActiveEgg(null);
       return;
     }
@@ -93,19 +93,19 @@ export function EggsScreen() {
       <h2>Яйца с призами</h2>
       <div className="eggs-grid">
         <div className="egg-tile">
-          <p>Обычное яйцо: 20 котокоинов.</p>
+          <p>Обычное яйцо: 20 попукойнов.</p>
           <Button onClick={() => openEgg(20, commonEggRewards)}>Открыть обычное яйцо</Button>
         </div>
         <div className="egg-tile">
-          <p>Котовое яйцо: 200 котокоинов.</p>
+          <p>Котовое яйцо: 200 попукойнов.</p>
           <Button onClick={() => openEgg(200, memeEggRewards)}>Открыть котовое яйцо</Button>
         </div>
         <div className="egg-tile">
-          <p>Яйцо Super bear: 400 котокоинов.</p>
+          <p>Яйцо Super bear: 400 попукойнов.</p>
           <Button onClick={() => openEgg(400, sbearEggRewards)}>Открыть яйцо Super bear</Button>
         </div>
         <div className="egg-tile">
-          <p>Яйцо попугая: 500 котокоинов.</p>
+          <p>Яйцо попугая: 500 попукойнов.</p>
           <Button onClick={() => openEgg(500, parrotEggRewards)}>Открыть яйцо попугая</Button>
         </div>
       </div>

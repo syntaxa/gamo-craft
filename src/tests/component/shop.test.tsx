@@ -10,7 +10,7 @@ describe('ShopScreen', () => {
     resetAppStore();
   });
 
-  it('buys 10 glass blocks for 50 cat coins', async () => {
+  it('buys 10 glass blocks for 50 popucoins', async () => {
     const user = userEvent.setup();
     render(<ShopScreen />);
 

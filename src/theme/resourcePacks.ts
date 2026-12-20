@@ -154,7 +154,7 @@ const cartoonBlockyV1: ResourcePackSpec = {
       hudPanel: packAsset('ui/hud_panel.png'),
       hotbarSlot: packAsset('ui/hotbar_slot.png'),
       hotbarSlotSelected: packAsset('ui/hotbar_slot_selected.png'),
-      coinIcon: packAsset('ui/coin_icon_kotocoin.svg'),
+      coinIcon: packAsset('ui/coin_icon_popucoin.png'),
     },
     palette: {
       line: '#2e4a21',

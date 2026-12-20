@@ -107,13 +107,13 @@ test('cat egg reward still lands in inventory slots', async ({ page }) => {
   expect(Object.values(persisted!.posters ?? {}).some((count) => count > 0)).toBe(true);
 });
 
-test('egg does not spend coins when the player has too few cat coins', async ({ page }) => {
+test('egg does not spend coins when the player has too few popucoins', async ({ page }) => {
   await seedProfile(page, 100);
   await page.goto('/eggs');
 
   await page.getByRole('button', { name: 'Открыть яйцо Super bear' }).click();
 
-  await expect(page.getByText('Недостаточно котокоинов')).toBeVisible();
+  await expect(page.getByText('Недостаточно попукойнов')).toBeVisible();
 
   await page.waitForTimeout(1000);
 
